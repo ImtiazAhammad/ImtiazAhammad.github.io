@@ -2,9 +2,12 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { projects, type Project } from "@/lib/projects";
+import { content, type Project } from "@/lib/content";
+
+const { projects, projectsIntro } = content;
 import { EASE_OUT } from "@/lib/entrance";
 import TextReveal from "./TextReveal";
+import ProjectMedia from "./ProjectMedia";
 
 function StackCard({
   project,
@@ -17,17 +20,29 @@ function StackCard({
   total: number;
   progress: MotionValue<number>;
 }) {
-  const target = total > 1 ? 0.7 + (index / (total - 1)) * 0.2 : 0.9;
-  const scale = useTransform(progress, [0, 1], [1, target]);
-  const y = useTransform(progress, [0, 1], [0, -100]);
+  // Each card starts shrinking only once the next card begins to cover it, and the front
+  // (last) card never shrinks. Deeper cards end smaller, so their top edges peek out above
+  // the cards in front of them: 0.8 / 0.85 / 0.9 / 0.95 / 1 with five cards.
+  const start = index / total;
+  const target = 1 - (total - 1 - index) * 0.05;
+  const scale = useTransform(progress, [start, 1], [1, target]);
+
+  // A zero-height marker in normal flow just above the card: unlike the sticky card itself it
+  // keeps moving with the page, so it measures the card's arrival exactly.
+  const markerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: arrive } = useScroll({ target: markerRef, offset: ["start end", "start start"] });
 
   return (
+    <>
+    <div ref={markerRef} aria-hidden="true" className="h-0 shrink-0" />
     <div
-      className="sticky w-full h-screen flex items-center justify-center"
-      style={{ zIndex: index + 10, top: `${index * 32}px` }}
+      className="sticky w-full h-svh flex items-center justify-center"
+      style={{ zIndex: index + 10, top: `calc(${index} * var(--stack-step))` }}
     >
       <motion.div
-        style={{ scale, y }}
+        // Scaling from the top edge keeps each card's top at its sticky offset, so the
+        // cards behind always peek out above the one in front.
+        style={{ scale, transformOrigin: "top center" }}
         className="w-full h-full rounded-[24px] overflow-hidden relative shadow-[0_20px_60px_rgba(0,0,0,0.18)] border-t border-white/20 flex items-center justify-center group will-change-transform motion-reduce:transform-none!"
       >
           {/* Sheet Sky Background */}
@@ -43,7 +58,7 @@ function StackCard({
           </div>
 
           {/* Grid content inside the sheet */}
-          <div className="relative z-[2] w-full h-full grid grid-cols-1 md:grid-cols-[46fr_54fr] gap-8 md:gap-12 items-center p-6 sm:p-10 md:p-14">
+          <div className="relative z-[2] w-full h-full grid grid-cols-1 md:grid-cols-[46fr_54fr] content-start md:content-center gap-4 md:gap-12 items-center px-6 pt-[72px] pb-6 sm:px-10 sm:pb-10 md:p-14">
             {/* Left Column: Glass Card Container */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -65,7 +80,7 @@ function StackCard({
                 <div className="flex items-center justify-between mb-4 sm:mb-5 select-none">
                   {/* Round badge */}
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/15 text-white text-xs font-bold font-[family-name:var(--font-geist-mono)]">
-                    {project.number}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[11px] font-bold uppercase text-white/70 tracking-widest font-[family-name:var(--font-geist-mono)]">
                     {project.year}
@@ -95,9 +110,9 @@ function StackCard({
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-colors shadow-md font-[family-name:var(--font-inter-display)]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-gray-900 rounded-full text-xs font-bold tracking-wider uppercase hover:bg-gray-100 transition-[background-color,scale] duration-150 ease-out-strong active:scale-[0.97] shadow-md font-[family-name:var(--font-inter-display)]"
                 >
-                  {project.link.includes("github.com") ? "View Code" : "View Project"}
+                  {project.linkLabel}
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -115,24 +130,22 @@ function StackCard({
               </div>
             </motion.div>
 
-            {/* Right Column: Device Image */}
-            <div className="relative z-[2] flex justify-center items-center w-full h-full overflow-visible pointer-events-none [@media(max-height:620px)]:hidden">
-              <motion.img
+            {/* Right Column: image, GIF or video, revealed as the card arrives */}
+            <div className="relative z-[2] flex justify-center items-center w-full h-full overflow-visible pointer-events-none [@media(max-height:700px)]:hidden">
+              <ProjectMedia
                 src={project.image}
+                poster={project.poster}
                 alt={project.title}
-                initial={{ opacity: 0, y: 72 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6, ease: EASE_OUT }}
-                className="w-auto h-auto max-h-[40vh] md:max-h-[62vh] object-contain transition-[scale] duration-700 group-hover:scale-[1.03]"
-                style={{
-                  filter: "drop-shadow(0 20px 45px rgba(0, 0, 0, 0.28))",
-                }}
+                index={index}
+                total={total}
+                stackProgress={progress}
+                arrive={arrive}
               />
             </div>
           </div>
       </motion.div>
     </div>
+    </>
   );
 }
 
@@ -157,15 +170,15 @@ export default function ProjectsStack() {
             transition={{ duration: 0.5, ease: EASE_OUT }}
             className="text-xs font-bold tracking-[0.25em] text-blue-600 uppercase flex items-center gap-2 mb-4 font-[family-name:var(--font-inter-display)]"
           >
-            <span className="text-[9px]">◆</span> Selected Work
+            <span className="text-[9px]">◆</span> {projectsIntro.label}
           </motion.span>
           <h2
-            aria-label="check out some of my work"
+            aria-label={`${projectsIntro.titlePlain} ${projectsIntro.titleScript}`}
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 font-[family-name:var(--font-inter-display)] leading-tight tracking-tight"
           >
-            <TextReveal text="check out" className="mr-3" />{" "}
+            <TextReveal text={projectsIntro.titlePlain} className="mr-3" />{" "}
             <TextReveal
-              text="some of my work"
+              text={projectsIntro.titleScript}
               by="word"
               delay={0.15}
               className="font-[family-name:var(--font-caveat)] text-blue-600 font-semibold lowercase"
@@ -178,22 +191,32 @@ export default function ProjectsStack() {
             transition={{ duration: 0.5, delay: 0.25, ease: EASE_OUT }}
             className="mt-5 text-sm md:text-base text-gray-500 max-w-xl mx-auto font-medium leading-relaxed font-[family-name:var(--font-inter-display)]"
           >
-            A few products I&apos;ve helped shape, and the engineering thinking behind them.
+            {projectsIntro.subtitle}
           </motion.p>
         </div>
       </div>
 
       {/* Vertical Stacking Cards */}
-      <div ref={stackRef} className="relative z-[5] w-full flex flex-col pb-[20vh]">
+      <div
+        ref={stackRef}
+        className="relative z-[5] w-full flex flex-col [--stack-step:16px] md:[--stack-step:32px]"
+      >
         {projects.map((project, i) => (
           <StackCard
-            key={project.number}
+            key={`${i}-${project.title}`}
             project={project}
             index={i}
             total={projects.length}
             progress={stackProgress}
           />
         ))}
+        {/* Sticky cards can't use the parent's padding, so this real element gives the last
+            card room to rest at its offset while the whole stack holds for a beat. */}
+        <div
+          aria-hidden="true"
+          className="shrink-0"
+          style={{ height: `calc(${Math.max(0, projects.length - 1)} * var(--stack-step) + 30vh)` }}
+        />
       </div>
     </section>
   );

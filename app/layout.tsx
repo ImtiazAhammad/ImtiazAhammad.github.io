@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { content } from "@/lib/content";
 
 const inter = localFont({
   src: [
@@ -42,10 +43,12 @@ const zalando = localFont({
   display: "swap",
 });
 
+const { profile } = content;
+const siteTitle = `${profile.name} — ${profile.role}`;
+
 export const metadata: Metadata = {
-  title: "Imtiaz Ahammad — AI Engineer & Team Lead",
-  description:
-    "AI Engineer with 2+ years of production experience building computer vision and LLM-powered systems.",
+  title: siteTitle,
+  description: profile.metaDescription,
   keywords: [
     "AI Engineer",
     "Computer Vision",
@@ -53,22 +56,23 @@ export const metadata: Metadata = {
     "Machine Learning",
     "Portfolio",
   ],
-  authors: [{ name: "Imtiaz Ahammad" }],
+  authors: [{ name: profile.name }],
   icons: {
     icon: "/avatar.ico",
     shortcut: "/avatar.ico",
     apple: "/avatar.png",
   },
   openGraph: {
-    title: "Imtiaz Ahammad — AI Engineer & Team Lead",
-    description: "Building intelligent systems that see, think, and act.",
+    title: siteTitle,
+    description: profile.tagline,
     type: "website",
     locale: "en_US",
   },
 };
 
 // Home page only: the root layout also renders 404.html, which has no Loader to remove the cover.
-const LOADER_SCRIPT = `(function(){try{var k="portfolio-loader-shown";if(!/^\\/(index\\.html)?$/.test(location.pathname)||sessionStorage.getItem(k)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem(k,"true");document.documentElement.dataset.loader="show"}catch(e){}})()`;
+// The 5s timeout releases the cover and scroll lock even if the Loader component never runs.
+const LOADER_SCRIPT = `(function(){try{var k="portfolio-loader-shown";if(!/^\\/(index\\.html)?$/.test(location.pathname)||sessionStorage.getItem(k)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem(k,"true");var d=document.documentElement;d.dataset.loader="show";setTimeout(function(){delete d.dataset.loader},5000)}catch(e){}})()`;
 
 // Motion pre-renders entrance states as inline styles. Without JavaScript they would never animate in.
 const NO_JS_STYLE = `[style*="opacity:0"]{opacity:1!important;transform:none!important;filter:none!important}`;

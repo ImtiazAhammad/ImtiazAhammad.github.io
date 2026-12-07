@@ -4,6 +4,13 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # The admin's Publish button (Supabase function request_publish) sends this event.
+  repository_dispatch:
+    types: [publish]
+  # Daily rebuild: publishes saved edits and reads from Supabase, which counts as activity on the
+  # free plan. GitHub disables schedules in public repos after 60 days without repo activity.
+  schedule:
+    - cron: "0 3 * * *"
 
 permissions:
   contents: read
@@ -13,6 +20,10 @@ permissions:
 concurrency:
   group: "pages"
   cancel-in-progress: false
+
+env:
+  DEPLOY_ID: ${{ github.event.client_payload.deploy_id }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 jobs:
   build:
@@ -24,13 +35,35 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
+
+      - name: Setup uv (Python)
+        uses: astral-sh/setup-uv@v6
+
+      - name: Mark publish as building
+        if: env.DEPLOY_ID != ''
+        env:
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: uv run --project scripts/content python scripts/content/mark_deploy.py --deploy-id "$DEPLOY_ID" --status building --run-url "$RUN_URL"
+
+      - name: Pull published content from Supabase
+        # Not configured / not seeded yet: builds the committed content/site.json (warning).
+        # Configured but failing: the build fails, so GitHub Pages keeps the current site and the
+        # publish is marked failed, instead of silently deploying an older copy.
+        env:
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: uv run --project scripts/content python scripts/content/fetch.py
 
       - name: Install dependencies
         run: npm ci
 
       - name: Build with Next.js
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Upload artifact
@@ -48,3 +81,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  report:
+    # Tells the admin dashboard how a Publish ended.
+    if: always() && github.event_name == 'repository_dispatch'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup uv (Python)
+        uses: astral-sh/setup-uv@v6
+      - name: Record result
+        env:
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESULT: ${{ needs.deploy.result == 'success' && 'live' || 'failed' }}
+        run: uv run --project scripts/content python scripts/content/mark_deploy.py --deploy-id "$DEPLOY_ID" --status "$RESULT" --run-url "$RUN_URL"

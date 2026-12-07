@@ -3,6 +3,9 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { EASE_OUT, getEntranceDelay } from "@/lib/entrance";
+import { content, resumeFileName } from "@/lib/content";
+
+const { hero, profile } = content;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -47,7 +50,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen overflow-hidden bg-[#f9fdff] text-gray-900"
+      className="relative w-full h-svh overflow-hidden bg-[#f9fdff] text-gray-900"
     >
       {/* Layer 1: Sky Background */}
       <motion.div
@@ -110,7 +113,7 @@ export default function Hero() {
             className="flex items-center gap-2 mb-4"
           >
             <span className="text-xl md:text-2xl font-medium tracking-tight text-white/90 font-[family-name:var(--font-inter-display)]">
-              👋 Hey, I&apos;m Imtiaz
+              {hero.greeting}
             </span>
           </motion.div>
 
@@ -122,10 +125,10 @@ export default function Hero() {
           >
             <h1 className="leading-[0.8] tracking-tighter">
               <span className="block text-[clamp(4.2rem,11vw,9.2rem)] font-extrabold text-white font-[family-name:var(--font-zalando)] uppercase">
-                AI
+                {hero.titleMain}
               </span>
               <span className="block text-[clamp(3.8rem,10vw,8rem)] text-white font-[family-name:var(--font-caveat)] lowercase -mt-4 sm:-mt-6 ml-[25%] sm:ml-[30%] md:ml-[35%] lg:ml-[10%]">
-                engineer
+                {hero.titleScript}
               </span>
             </h1>
           </motion.div>
@@ -137,8 +140,7 @@ export default function Hero() {
             animate="visible"
             custom={2}
           >
-            Building intelligent systems that see, think, and act. AI Engineer
-            specializing in computer vision and production ML.
+            {hero.intro}
           </motion.p>
 
           <motion.div
@@ -172,8 +174,8 @@ export default function Hero() {
             </motion.a>
 
             <motion.a
-              href="/Imtiaz_Ahammad_Resume.pdf"
-              download="Imtiaz_Ahammad_Resume.pdf"
+              href={profile.resume}
+              download={resumeFileName(profile.resume)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-md text-white rounded-full text-sm font-semibold border border-white/20 font-[family-name:var(--font-inter-display)] hover:bg-white/30 transition-colors cursor-pointer"
@@ -201,30 +203,32 @@ export default function Hero() {
 
         {/* Right Side Content (Avatar Cutout) */}
         <div className="relative flex items-end justify-center md:justify-end h-[36vh] sm:h-[45vh] md:h-full overflow-hidden select-none pointer-events-none md:pointer-events-auto -mt-6 sm:-mt-8 md:mt-0 z-[4]">
-          <motion.div
-            className="relative w-full h-full flex items-end justify-center md:justify-end"
-            variants={photoReveal}
-            initial="hidden"
-            animate="visible"
-            style={{ y: fgY }}
-          >
-            <img
-              src="/image-final.png"
-              alt="Imtiaz Ahammad"
-              className="block w-full max-w-[300px] sm:max-w-[450px] md:max-w-[600px] lg:max-w-[700px] xl:max-w-[800px] h-auto max-h-[36vh] sm:max-h-[45vh] md:max-h-[85vh] object-contain object-bottom select-none z-[2] mr-0 pr-0"
-              draggable={false}
-              style={{
-                filter: "drop-shadow(-10px 15px 30px rgba(0, 0, 0, 0.12))",
-              }}
-            />
+          {/* Parallax and entrance live on separate elements so they don't both drive `y` */}
+          <motion.div className="relative w-full h-full" style={{ y: fgY }}>
+            <motion.div
+              className="relative w-full h-full flex items-end justify-center md:justify-end"
+              variants={photoReveal}
+              initial="hidden"
+              animate="visible"
+            >
+              <img
+                src={hero.photo}
+                alt={profile.name}
+                className="block w-full max-w-[300px] sm:max-w-[450px] md:max-w-[600px] lg:max-w-[700px] xl:max-w-[800px] h-auto max-h-[36vh] sm:max-h-[45vh] md:max-h-[85vh] object-contain object-bottom select-none z-[2] mr-0 pr-0"
+                draggable={false}
+                style={{
+                  filter: "drop-shadow(-10px 15px 30px rgba(0, 0, 0, 0.12))",
+                }}
+              />
+            </motion.div>
           </motion.div>
         </div>
       </div>
 
       {/* Layer 5: Bottom Status Bar */}
       <div className="absolute bottom-6 left-8 right-8 z-[10] hidden md:flex justify-between items-center text-[10px] font-bold text-gray-400 tracking-[0.2em] font-[family-name:var(--font-inter-display)] select-none">
-        <div>BASED IN DHAKA, BD</div>
-        <div>CREATE &gt; CONSUME</div>
+        <div>{profile.statusLeft}</div>
+        <div>{profile.statusRight}</div>
       </div>
     </section>
   );

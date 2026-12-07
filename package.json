@@ -6,10 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "content:pull": "uv run --project scripts/content python scripts/content/fetch.py --strict",
+    "content:seed": "uv run --project scripts/content python scripts/content/seed.py",
+    "content:test": "cd scripts/content && uv run pytest -q",
+    "admin:local": "cd scripts/content && uv run python -m tests.e2e.local_supabase --port 3200 --site ../../out"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@splinetool/react-spline": "4.1.0",
+    "@splinetool/runtime": "1.12.98",
+    "@supabase/supabase-js": "2.120.0",
     "framer-motion": "^12.42.2",
     "gsap": "^3.15.0",
     "lucide-react": "^1.24.0",

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LOADER_EXIT_MS, LOADER_REMOVE_MS, isLoaderActive } from "@/lib/entrance";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { EASE_OUT, LOADER_EXIT_MS, LOADER_REMOVE_MS, isLoaderActive } from "@/lib/entrance";
 
 export default function Loader() {
   const [visible, setVisible] = useState(false);
@@ -23,7 +24,9 @@ export default function Loader() {
     const t1 = setTimeout(() => setPhase(1), 100); // Trigger letters reveal
     const t2 = setTimeout(() => {
       setPhase(2); // Trigger exit fade
-      delete document.documentElement.dataset.loader; // Remove the pre-hydration cover
+      delete document.documentElement.dataset.loader; // Remove the pre-hydration cover and scroll lock
+      // The scroll lock hid the scrollbar, so the page just got narrower: re-measure the pinned sections.
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, LOADER_EXIT_MS);
     const t3 = setTimeout(() => setVisible(false), LOADER_REMOVE_MS); // Remove from DOM
 
@@ -61,7 +64,7 @@ export default function Loader() {
                   }}
                   transition={{
                     duration: 0.55,
-                    ease: [0.25, 0.4, 0.25, 1] as [number, number, number, number],
+                    ease: EASE_OUT,
                     delay: index * 0.05,
                   }}
                   className="inline-block text-gray-900 text-[clamp(2.0rem,5.2vw,4.8rem)] uppercase tracking-tight"
@@ -105,7 +108,7 @@ export default function Loader() {
                   }}
                   transition={{
                     duration: 0.55,
-                    ease: [0.25, 0.4, 0.25, 1] as [number, number, number, number],
+                    ease: EASE_OUT,
                     delay: (word1.length + 3) * 0.05 + index * 0.05,
                   }}
                   className="inline-block text-gray-900 text-[clamp(2.0rem,5.2vw,4.8rem)] uppercase tracking-tight"

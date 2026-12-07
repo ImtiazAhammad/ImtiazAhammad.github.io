@@ -66,3 +66,13 @@ CLAUDE.md
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# content pipeline (Python)
+/scripts/content/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# browser test artefacts
+/.playwright-mcp/
