@@ -3,33 +3,28 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { content } from "@/lib/content";
 
+// Variable fonts (latin subset, wght 100–900): every weight the site asks for is a real cut,
+// so bold and semibold render as designed instead of falling back to the regular face.
 const inter = localFont({
-  src: [
-    { path: "../public/fonts/inter-latin.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/inter-latin-ext.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/inter-latin.woff2", weight: "500", style: "normal" },
-    { path: "../public/fonts/inter-latin.woff2", weight: "600", style: "normal" },
-    { path: "../public/fonts/inter-latin.woff2", weight: "700", style: "normal" },
-    { path: "../public/fonts/inter-latin.woff2", weight: "800", style: "normal" },
-    { path: "../public/fonts/inter-latin.woff2", weight: "900", style: "normal" },
-  ],
+  src: "../public/fonts/inter-latin-var.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-inter-display",
   display: "swap",
 });
 
 const caveat = localFont({
-  src: [
-    { path: "../public/fonts/caveat-latin.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/caveat-latin.woff2", weight: "500", style: "normal" },
-    { path: "../public/fonts/caveat-latin.woff2", weight: "600", style: "normal" },
-    { path: "../public/fonts/caveat-latin.woff2", weight: "700", style: "normal" },
-  ],
+  src: "../public/fonts/caveat-latin-var.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-caveat",
   display: "swap",
 });
 
 const geistMono = localFont({
-  src: "../public/fonts/geist-mono-latin.woff2",
+  src: "../public/fonts/geist-mono-latin-var.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-geist-mono",
   display: "swap",
 });
