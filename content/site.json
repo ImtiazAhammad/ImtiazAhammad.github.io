@@ -1,0 +1,420 @@
+{
+  "profile": {
+    "name": "Imtiaz Ahammad",
+    "shortName": "Imtiaz",
+    "role": "AI Engineer & Team Lead",
+    "tagline": "Building intelligent systems that see, think, and act.",
+    "metaDescription": "AI Engineer with 2+ years of production experience building computer vision and LLM-powered systems.",
+    "email": "imtiaz.shoaib746@gmail.com",
+    "phone": "+880-1782737074",
+    "location": "Uttara, Dhaka-1230, Bangladesh",
+    "github": "https://github.com/ImtiazAhammad",
+    "linkedin": "https://www.linkedin.com/in/imtiaz-shoaib",
+    "resume": "/Imtiaz_Ahammad_Resume.pdf",
+    "avatar": "/avatar.png",
+    "statusLeft": "BASED IN DHAKA, BD",
+    "statusRight": "CREATE > CONSUME"
+  },
+  "hero": {
+    "greeting": "👋 Hey, I'm Imtiaz",
+    "titleMain": "AI",
+    "titleScript": "engineer",
+    "intro": "Building intelligent systems that see, think, and act. AI Engineer specializing in computer vision and production ML.",
+    "photo": "/image-final.png"
+  },
+  "whatIDo": {
+    "label": "What I Do",
+    "before": "I turn messy, real-world data into AI systems people can actually",
+    "highlight": "trust",
+    "after": "— models that see clearly, pipelines that scale, and edge deployments that quietly do the work."
+  },
+  "projectsIntro": {
+    "label": "Selected Work",
+    "titlePlain": "check out",
+    "titleScript": "some of my work",
+    "subtitle": "A few products I've helped shape, and the engineering thinking behind them."
+  },
+  "aboutMe": {
+    "label": "About Me",
+    "titlePlain": "a little",
+    "titleScript": "about myself",
+    "paragraphs": [
+      "My journey into AI and machine learning began with a deep fascination for computer vision and edge intelligence. Over the years, I've designed, optimized, and deployed production-grade deep learning models on resource-constrained edge hardware. During my time in research, I specialized in Explainable AI (XAI) and interpretability, which instilled in me a rigorous approach to validating and understanding black-box neural networks.",
+      "Today, I lead a team of AI engineers building high-throughput computer vision systems for national transit and toll infrastructure. Simultaneously, I architect production LLM agents, local AIOps pipelines, and secure, department-aware multi-agent RAG meshes using modern architectures like Model Context Protocol (MCP) and hybrid vector engines. I thrive on bridging the gap between perception and reasoning to build complete, intelligent solutions."
+    ],
+    "photo": "/imtiaz2.jpeg",
+    "photoCaption": "imtiaz",
+    "currentCompany": "Regnum Resource Ltd",
+    "currentRole": "AI Engineer (Team Lead)",
+    "currentLogo": "/regnum.png",
+    "focusChips": [
+      "Computer Vision",
+      "LLMs",
+      "Edge AI",
+      "RAG Systems",
+      "MLOps",
+      "Deep Learning"
+    ],
+    "signature": "Imtiaz."
+  },
+  "skillsIntro": {
+    "label": "Skills",
+    "titlePlain": "SKILLS",
+    "titleScript": "& tools",
+    "subtitle": "The stack behind the vision systems, language agents and data pipelines I ship.",
+    "floatingIcons": [
+      "python",
+      "pytorch",
+      "tensorflow",
+      "opencv",
+      "fastapi",
+      "docker",
+      "postgresql",
+      "si:langchain",
+      "si:nvidia",
+      "numpy"
+    ]
+  },
+  "experienceIntro": {
+    "label": "Experience",
+    "title": "the journey so far",
+    "subtitle": "From explainable-AI research to leading production computer vision — three roles and a CS degree since 2020."
+  },
+  "testimonialsIntro": {
+    "label": "Kind Words",
+    "titlePlain": "what people say",
+    "titleScript": "about me"
+  },
+  "footer": {
+    "kicker": "have an idea?",
+    "lead": "let's",
+    "verbs": [
+      "design",
+      "build",
+      "create"
+    ],
+    "closing": "incredible work together.",
+    "video": "/footer_anim.mp4"
+  },
+  "stats": [
+    {
+      "label": "Years building AI",
+      "value": 2,
+      "suffix": "+"
+    },
+    {
+      "label": "Team members led",
+      "value": 4,
+      "suffix": ""
+    },
+    {
+      "label": "ANPR accuracy",
+      "value": 90,
+      "suffix": "%+"
+    },
+    {
+      "label": "Manual time saved",
+      "value": 50,
+      "suffix": "%"
+    }
+  ],
+  "projects": [
+    {
+      "year": "2025",
+      "title": "Intelligent Toll Management System",
+      "description": "Architected and deployed an end-to-end intelligent toll management system covering ANPR, RFID automation, barrier control, and vehicle analytics — processing high-volume vehicle streams across multiple toll points using YOLO-based detectors and Transformer-based vision models running on NVIDIA DeepStream-powered edge devices.",
+      "tags": [
+        "Computer Vision",
+        "RFID",
+        "Pyqt5",
+        "YOLO",
+        "ANPR"
+      ],
+      "image": "/projects/TMS_project.png",
+      "poster": "",
+      "accent": "#40c21f",
+      "link": "https://regnum.com.bd",
+      "linkLabel": "Company Site"
+    },
+    {
+      "year": "2025",
+      "title": "Real-time Traffic Flow Analysis",
+      "description": "Real-time Traffic Flow Analysis System ingesting multi-camera RTSP streams (8+ feeds) using RFDETR and ByteTrack for vehicle classification and density estimation; engineered specific hardware requirements for high-concurrency Computer Vision architectures, and integrated automated pipelines into Oracle 19c.",
+      "tags": [
+        "RFDETR",
+        "ByteTrack",
+        "Multi-Camera",
+        "Detection filter",
+        "Supervision",
+        "OC-sort",
+        "Trackers"
+      ],
+      "image": "/projects/ATCC_project.png",
+      "poster": "",
+      "accent": "#0281e0",
+      "link": "https://regnum.com.bd",
+      "linkLabel": "Company Site"
+    },
+    {
+      "year": "2026",
+      "title": "Zero-Trust Multi-Agent Knowledge Mesh",
+      "description": "Engineered an enterprise-grade RAG pipeline with document-level RBAC enforced via custom JWT middleware, injecting dynamic clearance filters into pgvector queries. Orchestrated a data mesh across distributed mock enterprise endpoints using Anthropic's Model Context Protocol (MCP) with FastMCP servers.",
+      "tags": [
+        "RAG",
+        "MCP",
+        "PostgreSQL",
+        "FastAPI",
+        "Docker"
+      ],
+      "image": "/projects/Zero-Trust MCP.png",
+      "poster": "",
+      "accent": "#a855f7",
+      "link": "https://github.com/ImtiazAhammad/Zero-Trust-Multi-Agent-Knowledge-Mesh-RAG-with-MCP",
+      "linkLabel": "View Code"
+    },
+    {
+      "year": "2026",
+      "title": "Local Incident Resolution Graph for AIOps",
+      "description": "Privacy-first AIOps agent using Oracle 26ai hybrid vector search and HNSW indexing to autonomously map PagerDuty alerts to historical runbooks, eliminating cloud API data-leakage risk. Chose Qwen 2.5 Coder 14B over GPT-4 for fully local LLM orchestration on consumer hardware.",
+      "tags": [
+        "Oracle 26ai",
+        "LangChain",
+        "Ollama",
+        "HNSW"
+      ],
+      "image": "/projects/Local Incedent Resolution Graph.png",
+      "poster": "",
+      "accent": "#f97316",
+      "link": "https://github.com/ImtiazAhammad/Local-Incident-Resolution-Graph-for-AIOps.git",
+      "linkLabel": "View Code"
+    },
+    {
+      "year": "2026",
+      "title": "Shefa — Medical Receptionist Voice Agent",
+      "description": "HIPAA-compliant, bilingual (English/Bangla) voice AI receptionist for healthcare. Answers inbound patient calls end to end — booking, rescheduling and cancelling appointments — through an STT → language detection → LLM → TTS pipeline with function calling into calendar and EHR integrations. PHI masking and audit trails protect patient data, and urgent or complex calls are handed off to a human.",
+      "tags": [
+        "Voice AI",
+        "Twilio",
+        "Whisper",
+        "ElevenLabs",
+        "FastAPI",
+        "Redis"
+      ],
+      "image": "/projects/Shefa-The Medicle Assistant.png",
+      "poster": "",
+      "accent": "#14b8a6",
+      "link": "https://github.com/ImtiazAhammad/SHEFA-the-Medical-receptionist-voice-agent.git",
+      "linkLabel": "View Code"
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "AI & Machine Learning",
+      "skills": [
+        {
+          "name": "PyTorch",
+          "icon": "pytorch",
+          "note": "Training and fine-tuning vision and language models"
+        },
+        {
+          "name": "TensorFlow",
+          "icon": "tensorflow",
+          "note": "Deep learning models and edge-friendly exports"
+        },
+        {
+          "name": "Scikit-learn",
+          "icon": "scikitlearn",
+          "note": "Classical ML, feature work and baselines"
+        },
+        {
+          "name": "XGBoost & Prophet",
+          "icon": "",
+          "note": "Forecasting for predictive maintenance"
+        },
+        {
+          "name": "Explainable AI",
+          "icon": "",
+          "note": "Post-hoc interpretability for black-box models"
+        }
+      ]
+    },
+    {
+      "title": "Computer Vision",
+      "skills": [
+        {
+          "name": "OpenCV",
+          "icon": "opencv",
+          "note": "Image processing for ANPR and video pipelines"
+        },
+        {
+          "name": "YOLO & RF-DETR",
+          "icon": "",
+          "note": "Real-time vehicle and plate detection"
+        },
+        {
+          "name": "ByteTrack",
+          "icon": "",
+          "note": "Multi-object tracking across camera feeds"
+        },
+        {
+          "name": "NVIDIA DeepStream",
+          "icon": "si:nvidia",
+          "note": "High-concurrency inference on edge devices"
+        },
+        {
+          "name": "MediaPipe",
+          "icon": "si:mediapipe",
+          "note": "Face mesh for driver monitoring"
+        }
+      ]
+    },
+    {
+      "title": "LLMs & Agents",
+      "skills": [
+        {
+          "name": "LangChain",
+          "icon": "si:langchain",
+          "note": "Retrieval and agent orchestration"
+        },
+        {
+          "name": "Ollama",
+          "icon": "si:ollama",
+          "note": "Fully local LLM inference"
+        },
+        {
+          "name": "Model Context Protocol",
+          "icon": "si:modelcontextprotocol",
+          "note": "Tool servers for multi-agent systems"
+        },
+        {
+          "name": "RAG & pgvector",
+          "icon": "",
+          "note": "Grounded answers over private documents"
+        },
+        {
+          "name": "Hugging Face",
+          "icon": "si:huggingface",
+          "note": "Model hub, fine-tuning and evaluation"
+        }
+      ]
+    },
+    {
+      "title": "Backend & Data",
+      "skills": [
+        {
+          "name": "Python",
+          "icon": "python",
+          "note": "Primary language for ML and services"
+        },
+        {
+          "name": "FastAPI",
+          "icon": "fastapi",
+          "note": "Model serving and internal APIs"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql",
+          "note": "Relational data and vector search"
+        },
+        {
+          "name": "Oracle",
+          "icon": "oracle",
+          "note": "Automated reporting pipelines"
+        },
+        {
+          "name": "Redis",
+          "icon": "redis",
+          "note": "Caching and session state"
+        },
+        {
+          "name": "Docker",
+          "icon": "docker",
+          "note": "Reproducible builds and deployments"
+        }
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "period": "Sept '25 — Present",
+      "role": "AI Engineer (Team Lead)",
+      "company": "Regnum Resource Ltd",
+      "location": "Dhaka, BD",
+      "tagColor": "green",
+      "logo": "/regnum.png",
+      "highlights": [
+        "Leading a **4-person AI team** building production computer vision systems for national toll infrastructure",
+        "Architected end-to-end intelligent toll management: **ANPR, RFID automation, barrier control, vehicle analytics**",
+        "Built real-time **Traffic Flow Analysis** ingesting **8+ RTSP feeds** using **RFDETR** and **ByteTrack**",
+        "Engineered hardware for high-concurrency CV and LLM architectures on **NVIDIA DeepStream** edge devices",
+        "Integrated automated data pipelines into **Oracle 19c**, reducing manual reporting by **~50%**",
+        "Mentored **3 interns** through full ML workflow — dataset creation to field validation"
+      ]
+    },
+    {
+      "period": "Mar '24 — Aug '25",
+      "role": "Machine Learning Engineer",
+      "company": "ANTT Robotics",
+      "location": "Dhaka, BD",
+      "tagColor": "blue",
+      "logo": "/antt.png",
+      "highlights": [
+        "Fine-tuned **LLaMA and GPT** models for ANTT AI Bot — hardware-specific code generation assistant",
+        "Built **Predictive Maintenance** pipelines with ARIMA, Prophet, XGBoost; deployed on AWS EC2 via FastAPI",
+        "Designed real-time **ANPR and Dynamic Toll Collection** using YOLOv8 and PaddleOCR (**>90% accuracy**)",
+        "Engineered **Driver Behavior Monitoring** using MediaPipe Face Mesh with **<500ms latency**",
+        "Developed **RAG-based Recommendation Chatbot** deployed with 3 pilot retail partners"
+      ]
+    },
+    {
+      "period": "2022 — 2024",
+      "role": "Research Assistant",
+      "company": "World University of Bangladesh",
+      "location": "Dhaka, BD",
+      "tagColor": "gray",
+      "logo": "",
+      "highlights": [
+        "Assisted faculty in AI/ML research projects including **XAI** and mental health impact studies",
+        "Co-authored IEEE conference paper on **AI-Powered Resilience** published at **ICETITE 2024**",
+        "Contributed to academic thesis on **PostHoc XAI on Blackbox Models** (under review)",
+        "Guided junior students in machine learning coursework and project development"
+      ]
+    },
+    {
+      "period": "2020 — 2024",
+      "role": "B.Sc. in Computer Science & Engineering",
+      "company": "World University of Bangladesh",
+      "location": "Dhaka, BD",
+      "tagColor": "gray",
+      "logo": "",
+      "highlights": [
+        "Graduated with focus on **AI, Machine Learning, and Computer Vision**",
+        "Won **1st Place** — Sustainable Business Idea Competition 2023",
+        "Active member of AI/ML research group"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Imtiaz brought real technical depth to our computer vision projects. His ability to ship production systems on edge devices is rare.",
+      "name": "ANTT Robotics Team",
+      "role": "Engineering Colleagues",
+      "avatar": "/antt.png",
+      "label": "robotics"
+    },
+    {
+      "quote": "He led our AI team with clarity and purpose. Under his guidance, we went from prototype to national-scale deployment in months.",
+      "name": "Regnum Resource Ltd",
+      "role": "Management",
+      "avatar": "/regnum.png",
+      "label": "regnum"
+    },
+    {
+      "quote": "Imtiaz has a unique ability to bridge the gap between research and production. His contributions to our XAI research were invaluable.",
+      "name": "World University of Bangladesh",
+      "role": "Faculty Supervisors",
+      "avatar": "/kaziHRobin.png",
+      "label": "faculty"
+    }
+  ]
+}

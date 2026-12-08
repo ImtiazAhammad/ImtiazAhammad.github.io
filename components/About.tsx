@@ -1,10 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { stats } from "@/lib/data";
+import { EASE_OUT } from "@/lib/entrance";
+import { content } from "@/lib/content";
 
-const textBefore = ["I", "turn", "messy,", "real-world", "problems", "into", "products", "people", "actually"];
-const textAfter = ["—", "interfaces", "that", "feel", "obvious,", "systems", "that", "scale,", "and", "details", "that", "quietly", "do", "the", "work."];
+const { whatIDo, stats } = content;
+const words = (text: string) => text.split(/\s+/).filter(Boolean);
+const textBefore = words(whatIDo.before);
+const textAfter = words(whatIDo.after);
 
 export default function About() {
   return (
@@ -15,7 +18,7 @@ export default function About() {
           {/* Left Column: Label */}
           <div>
             <span className="text-xs font-bold tracking-[0.25em] text-blue-500 uppercase flex items-center gap-2 font-[family-name:var(--font-inter-display)] select-none">
-              <span className="text-[9px]">◆</span> What I Do
+              <span className="text-[9px]">◆</span> {whatIDo.label}
             </span>
           </div>
 
@@ -34,7 +37,7 @@ export default function About() {
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{
                       duration: 0.6,
-                      ease: [0.25, 0.4, 0.25, 1],
+                      ease: EASE_OUT,
                       delay: i * 0.03,
                     }}
                     className="inline-block select-none hover:blur-[2.5px] hover:text-gray-400/80 transition-[filter,color] duration-300"
@@ -44,19 +47,19 @@ export default function About() {
                 </span>
               ))}
 
-              <span className="inline-block overflow-visiable align-bottom mx-2 py-1">
+              <span className="inline-block overflow-visible align-bottom mx-2 py-1">
                 <motion.span
                   initial={{ y: "100%", opacity: 0 }}
                   whileInView={{ y: "0%", opacity: 1 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{
                     duration: 0.7,
-                    ease: [0.25, 0.4, 0.25, 1],
+                    ease: EASE_OUT,
                     delay: textBefore.length * 0.03,
                   }}
                   className="font-[family-name:var(--font-caveat)] text-blue-500 font-semibold text-5xl sm:text-6xl md:text-7xl inline-block align-middle transform hover:scale-105 hover:rotate-1 transition-[scale,rotate] duration-300 cursor-default select-none"
                 >
-                  understand
+                  {whatIDo.highlight}
                 </motion.span>
               </span>
 
@@ -71,7 +74,7 @@ export default function About() {
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{
                       duration: 0.6,
-                      ease: [0.25, 0.4, 0.25, 1],
+                      ease: EASE_OUT,
                       delay: (textBefore.length + 1 + i) * 0.03,
                     }}
                     className="inline-block select-none hover:blur-[2.5px] hover:text-gray-400/80 transition-[filter,color] duration-300"
@@ -90,7 +93,7 @@ export default function About() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.6 }}
+                  transition={{ delay: i * 0.1, duration: 0.6, ease: EASE_OUT }}
                   className="flex flex-col gap-1"
                 >
                   <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 font-[family-name:var(--font-inter-display)]">

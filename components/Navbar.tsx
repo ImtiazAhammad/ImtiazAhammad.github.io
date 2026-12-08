@@ -4,16 +4,21 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { EASE_OUT, getEntranceDelay } from "@/lib/entrance";
+import { content, resumeFileName } from "@/lib/content";
 
 const NAV_WIDTH = { type: "spring" as const, duration: 0.6, bounce: 0 };
 const NAV_FADE_IN = { duration: 0.22, delay: 0.08, ease: EASE_OUT };
 const NAV_FADE_OUT = { duration: 0.1, ease: EASE_OUT };
 
+const { profile } = content;
+
 const navItems = [
-  { label: "About", href: "#about" },
+  { label: "About", href: "#about-me" },
   { label: "Work", href: "#projects" },
+  // Hidden on phones, like Resume: six links would push Contact out of a 375px-wide pill.
+  { label: "Skills", href: "#skills", phone: false },
   { label: "Experience", href: "#experience" },
-  { label: "Resume", href: "/Imtiaz_Ahammad_Resume.pdf", isExternal: true },
+  { label: "Resume", href: profile.resume, isExternal: true },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -76,12 +81,12 @@ export default function Navbar() {
           className="flex items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-2 pr-2.5 sm:pr-3 py-1 sm:py-1.5 bg-white/90 border border-blue-300 rounded-full shadow-sm hover:bg-white transition-colors duration-200 shrink-0"
         >
           <img
-            src="/avatar.png"
-            alt="Imtiaz Ahammad"
+            src={profile.avatar}
+            alt={profile.name}
             className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover"
           />
           <span className="text-[11px] sm:text-xs font-black tracking-wider text-gray-900 font-[family-name:var(--font-inter-display)] uppercase">
-            IMTIAZ
+            {profile.shortName}
           </span>
         </Link>
 
@@ -104,10 +109,10 @@ export default function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  download="Imtiaz_Ahammad_Resume.pdf"
+                  download={resumeFileName(profile.resume)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50/60 rounded-full transition-colors duration-200 whitespace-nowrap font-[family-name:var(--font-inter-display)]"
+                  className="hidden sm:block px-2 sm:px-3.5 py-1.5 text-xs font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50/60 rounded-full transition-[color,background-color,scale] duration-150 ease-out-strong active:scale-[0.97] whitespace-nowrap font-[family-name:var(--font-inter-display)]"
                 >
                   {item.label}
                 </a>
@@ -115,7 +120,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50/60 rounded-full transition-colors duration-200 whitespace-nowrap font-[family-name:var(--font-inter-display)]"
+                  className={`${"phone" in item && item.phone === false ? "hidden sm:block " : ""}px-2 sm:px-3.5 py-1.5 text-xs font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50/60 rounded-full transition-[color,background-color,scale] duration-150 ease-out-strong active:scale-[0.97] whitespace-nowrap font-[family-name:var(--font-inter-display)]`}
                 >
                   {item.label}
                 </Link>

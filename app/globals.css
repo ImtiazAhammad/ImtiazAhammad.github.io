@@ -19,6 +19,8 @@
   --font-handwritten: var(--font-caveat);
   --font-mono: var(--font-geist-mono);
   --font-zalando: var(--font-zalando);
+  /* Same curve as EASE_OUT in lib/entrance.ts. Generates the `ease-out-strong` utility. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html {
@@ -37,11 +39,6 @@ body {
 ::selection {
   background: rgba(2, 129, 224, 0.2);
   color: var(--color-foreground);
-}
-
-::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;
 }
 
 .display-heading {
@@ -354,6 +351,15 @@ body {
   display: none;
 }
 
+/* Hides an element's own scrollbar (the navbar links strip) while keeping it scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Scroll snap card */
 .snap-card {
   scroll-snap-align: center;
@@ -479,6 +485,30 @@ body {
   }
 }
 
+/* Lock scrolling while the loader covers the page, so the hero entrance doesn't play off-screen. */
+html[data-loader="show"] {
+  overflow: hidden;
+}
+
+/* Experience is pinned at one viewport tall: drop secondary content on short screens so cards clear the header. */
+@media (max-height: 800px) {
+  .experience-subtitle {
+    display: none;
+  }
+}
+
+@media (max-height: 740px) {
+  .experience-card-inner li:not(:last-child) {
+    margin-block-end: 0.25rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .experience-card-inner li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
 html[data-loader="show"] body::before {
   content: "";
   position: fixed;
@@ -512,4 +542,17 @@ html[data-loader="show"] body::before {
     animation: none;
     transform: rotate(-11deg);
   }
+}
+
+/* Skills: icons drift slowly around the robot. Decorative constant motion, so linear-feeling
+   ease-in-out and off entirely under reduced motion. */
+@keyframes skills-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+.skills-float {
+  animation: skills-float 9s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-float { animation: none; }
 }
